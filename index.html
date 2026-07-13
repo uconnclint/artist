@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>WonderBrush 🖌️ Magic Art Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖌️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>window.WB = {};</script>
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div id="logo" aria-hidden="true"></div>
+    <div id="bg-picker" class="chip-row"></div>
+    <div id="actions">
+      <button id="btn-undo" class="action-btn" title="Undo">↩️</button>
+      <button id="btn-clear" class="action-btn" title="Clear">🗑️</button>
+      <button id="btn-mute" class="action-btn" title="Sound">🔊</button>
+      <button id="btn-save" class="action-btn" title="Save">💾</button>
+      <button id="btn-tada" title="Ta-da!">⭐ TA-DA!</button>
+    </div>
+  </header>
+
+  <div id="workspace">
+    <nav id="left-rail">
+      <div id="brush-list" class="tool-group"></div>
+      <div class="rail-divider" aria-hidden="true"></div>
+      <div id="stamp-list" class="tool-group"></div>
+    </nav>
+
+    <main id="stage-wrap">
+      <div id="stage">
+        <canvas id="bg-canvas"></canvas>
+        <canvas id="paint-canvas"></canvas>
+        <canvas id="fx-canvas"></canvas>
+      </div>
+    </main>
+
+    <aside id="right-rail">
+      <div id="color-palette" class="tool-group"></div>
+      <div class="rail-divider" aria-hidden="true"></div>
+      <div id="size-picker" class="tool-group"></div>
+      <div class="rail-divider" aria-hidden="true"></div>
+      <div id="symmetry-picker" class="tool-group"></div>
+    </aside>
+  </div>
+
+  <div id="save-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-title">Your Masterpiece! 🖼️</div>
+      <img id="save-image" alt="Your artwork">
+      <div class="modal-buttons">
+        <a id="btn-download" download="my-wonderbrush-art.png">⬇️ Download</a>
+        <button id="btn-close-modal">✖️</button>
+      </div>
+      <div class="modal-hint">On iPad: press and hold the picture, then “Save Image” 💜</div>
+    </div>
+  </div>
+
+  <div id="celebrate-layer" aria-hidden="true"></div>
+
+</div>
+<script src="js/sound.js"></script>
+<script src="js/stamps.js"></script>
+<script src="js/brushes.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

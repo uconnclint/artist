@@ -1,0 +1,762 @@
+/* ============================================================
+   WonderBrush — Magic Art Studio
+   Agent D · style.css
+   Candy toy-box design language (Toca Boca / Duolingo vibes)
+   ============================================================ */
+
+:root {
+  /* Palette */
+  --coral:     #FF6B6B;
+  --sunshine:  #FFD93D;
+  --mint:      #6BCB77;
+  --sky:       #4D96FF;
+  --grape:     #9B5DE5;
+  --bubblegum: #F15BB5;
+  --cream:     #FFF6E9;
+  --ink:       #3A2E39;
+
+  --ink-soft:  #5b4a58;
+  --shadow:    rgba(58, 46, 57, 0.22);
+
+  --chrome-bg: #FFF6E9;
+  --chip-bg:   #FFFFFF;
+
+  --font: 'Fredoka', 'Baloo 2', ui-rounded, 'Comic Sans MS', sans-serif;
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --rail-gap: 10px;
+  --radius: 18px;
+  --touch: 56px;
+}
+
+/* ---------- Reset / base ---------- */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  font-family: var(--font);
+  color: var(--ink);
+  background: linear-gradient(160deg, #FFF6E9 0%, #FDEBD3 55%, #F6E4FB 100%);
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { -webkit-user-drag: none; user-drag: none; }
+
+/* ---------- App shell ---------- */
+#app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+#topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+  background: var(--chrome-bg);
+  box-shadow: 0 4px 0 rgba(58, 46, 57, 0.06), 0 8px 20px rgba(58, 46, 57, 0.10);
+  z-index: 20;
+  min-height: 74px;
+}
+
+/* Logo — per-letter bobbing spans built in JS */
+#logo {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 30px);
+  white-space: nowrap;
+  flex: 0 0 auto;
+  letter-spacing: 0.5px;
+  padding-right: 4px;
+}
+#logo .logo-letter {
+  display: inline-block;
+  animation: logoBob 2.2s ease-in-out infinite;
+  will-change: transform;
+}
+#logo .logo-letter.logo-space { width: 0.35em; }
+@keyframes logoBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-6px) rotate(-2deg); }
+}
+
+/* Background scene picker chips */
+#bg-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#bg-picker::-webkit-scrollbar { display: none; }
+
+.chip-row { min-width: 0; }
+
+.bg-chip {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--chip-bg);
+  box-shadow: 0 4px 0 rgba(58, 46, 57, 0.18);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .18s var(--bounce), box-shadow .18s var(--bounce), outline-color .15s;
+  outline: 0 solid transparent;
+  touch-action: manipulation;
+  font-family: var(--font);
+}
+.bg-chip:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(58,46,57,0.18); }
+.bg-chip.selected {
+  transform: scale(1.12);
+  outline: 4px solid var(--ink);
+  box-shadow: 0 5px 0 rgba(58, 46, 57, 0.25);
+  z-index: 2;
+}
+
+/* Action buttons */
+#actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.action-btn {
+  width: var(--touch);
+  height: var(--touch);
+  min-width: var(--touch);
+  border: none;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 0 rgba(58, 46, 57, 0.20);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .16s var(--bounce), box-shadow .16s var(--bounce), background .2s;
+  touch-action: manipulation;
+  font-family: var(--font);
+  color: var(--ink);
+}
+.action-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(58, 46, 57, 0.20);
+}
+
+/* Clear confirm state */
+#btn-clear.confirm {
+  background: #FFE0E0;
+  animation: wiggle 0.4s var(--bounce) infinite;
+}
+
+/* Undo spin on press */
+.action-btn.spin { animation: spinOnce 0.5s var(--bounce); }
+@keyframes spinOnce {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+/* TA-DA button — animated rainbow gradient border */
+#btn-tada {
+  position: relative;
+  height: var(--touch);
+  min-height: var(--touch);
+  padding: 0 22px;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+  background: var(--sunshine);
+  box-shadow: 0 6px 0 #d9a800, 0 8px 18px rgba(217, 168, 0, 0.35);
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform .16s var(--bounce), box-shadow .16s var(--bounce);
+  z-index: 0;
+  flex: 0 0 auto;
+}
+#btn-tada::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 22px;
+  z-index: -1;
+  background: linear-gradient(90deg,
+    var(--coral), var(--sunshine), var(--mint),
+    var(--sky), var(--grape), var(--bubblegum), var(--coral));
+  background-size: 300% 100%;
+  animation: rainbowShift 3s linear infinite;
+}
+#btn-tada:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #d9a800;
+}
+@keyframes rainbowShift {
+  from { background-position: 0% 50%; }
+  to   { background-position: 300% 50%; }
+}
+
+/* ============================================================
+   WORKSPACE (rails + stage)
+   ============================================================ */
+#workspace {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+nav#left-rail, aside#right-rail {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--rail-gap);
+  padding: 12px 10px;
+  background: var(--chrome-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 0 rgba(58, 46, 57, 0.06), 0 10px 24px rgba(58, 46, 57, 0.10);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  position: relative;
+}
+nav#left-rail::-webkit-scrollbar,
+aside#right-rail::-webkit-scrollbar { display: none; }
+
+/* Fade cue: content visibly fades at the scrollable edge so kids know there's more */
+nav#left-rail, aside#right-rail {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 34px), transparent 100%);
+}
+
+#left-rail  { width: 118px; }
+#right-rail { width: 118px; }
+
+.tool-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rail-gap);
+  align-items: center;
+}
+
+.rail-divider {
+  flex: 0 0 auto;
+  height: 4px;
+  width: 60%;
+  align-self: center;
+  border-radius: 4px;
+  background: rgba(58, 46, 57, 0.14);
+  margin: 4px 0;
+}
+
+/* ---------- Brush / stamp tiles ---------- */
+.tool-btn {
+  width: 92px;
+  min-height: 60px;
+  border: none;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 0 rgba(58, 46, 57, 0.16);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  font-family: var(--font);
+  color: var(--ink-soft);
+  transition: transform .18s var(--bounce), box-shadow .18s var(--bounce), outline-color .15s;
+  outline: 0 solid transparent;
+  touch-action: manipulation;
+}
+.tool-btn .tb-emoji { font-size: 28px; line-height: 1; }
+.tool-btn .tb-name  {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tool-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(58, 46, 57, 0.16); }
+.tool-btn.selected {
+  transform: scale(1.12);
+  outline: 4px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(58, 46, 57, 0.24);
+  color: var(--ink);
+  z-index: 2;
+  animation: wiggle 0.5s var(--bounce);
+}
+
+/* ---------- Color palette ---------- */
+#color-palette {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+  width: 100%;
+}
+.color-swatch {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border: 3px solid rgba(58, 46, 57, 0.15);
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 4px 0 rgba(58, 46, 57, 0.18);
+  transition: transform .18s var(--bounce), box-shadow .18s var(--bounce), border-color .15s;
+  touch-action: manipulation;
+}
+.color-swatch:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(58,46,57,0.18); }
+.color-swatch.selected {
+  transform: scale(1.18);
+  border-color: var(--ink);
+  box-shadow: 0 5px 0 rgba(58, 46, 57, 0.28);
+  z-index: 2;
+  animation: wiggle 0.5s var(--bounce);
+}
+
+/* Custom-color picker: rainbow ring, filled with the chosen color in the
+   center. Wraps a native <input type="color"> that opens the OS color wheel. */
+.color-swatch--custom {
+  --picked: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center,
+      var(--picked) 0 46%,
+      #FFFFFF 47% 52%,
+      transparent 53%),
+    conic-gradient(from 0deg,
+      #FF6B6B, #FF9F45, #FFD93D, #6BCB77,
+      #4D96FF, #9B5DE5, #F15BB5, #FF6B6B);
+}
+.color-swatch--custom::after {
+  content: "＋";
+  position: absolute;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  pointer-events: none;
+  opacity: .55;
+}
+.color-swatch--custom[data-color]::after { content: ""; } /* hide + once a color is picked */
+.color-swatch--custom .color-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------- Size picker (S/M/L dots) ---------- */
+#size-picker { flex-direction: column; gap: 10px; }
+.size-dot {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border: none;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 0 rgba(58, 46, 57, 0.16);
+  transition: transform .18s var(--bounce), box-shadow .18s var(--bounce), outline-color .15s;
+  outline: 0 solid transparent;
+  touch-action: manipulation;
+}
+.size-dot .dot-core {
+  border-radius: 50%;
+  background: var(--ink);
+}
+.size-dot[data-size="S"] .dot-core { width: 12px; height: 12px; }
+.size-dot[data-size="M"] .dot-core { width: 22px; height: 22px; }
+.size-dot[data-size="L"] .dot-core { width: 34px; height: 34px; }
+.size-dot:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(58,46,57,0.16); }
+.size-dot.selected {
+  transform: scale(1.12);
+  outline: 4px solid var(--ink);
+  box-shadow: 0 6px 0 rgba(58, 46, 57, 0.24);
+  z-index: 2;
+}
+
+/* ---------- Symmetry picker (magic mirror) ---------- */
+#symmetry-picker {
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(155,93,229,0.12), rgba(241,91,181,0.12));
+  width: 100%;
+}
+.sym-chip {
+  width: 84px;
+  height: 56px;
+  min-width: 56px;
+  border: none;
+  border-radius: 15px;
+  background: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  box-shadow: 0 5px 0 rgba(58, 46, 57, 0.16);
+  transition: transform .18s var(--bounce), box-shadow .18s var(--bounce), outline-color .15s;
+  outline: 0 solid transparent;
+  touch-action: manipulation;
+}
+.sym-chip .sym-emoji { font-size: 22px; line-height: 1; }
+.sym-chip:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(58,46,57,0.16); }
+.sym-chip.selected {
+  outline: 4px solid var(--grape);
+  box-shadow: 0 6px 0 rgba(155, 93, 229, 0.35);
+  transform: scale(1.08);
+  z-index: 2;
+}
+.sym-chip.selected .sym-emoji {
+  animation: spinSlow 4s linear infinite;
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   STAGE (canvas card)
+   ============================================================ */
+#stage-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  border: 6px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 10px 12px 0 rgba(58, 46, 57, 0.18), 0 18px 40px rgba(58, 46, 57, 0.15);
+  overflow: hidden;
+  touch-action: none;
+}
+
+#stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+#bg-canvas    { z-index: 1; pointer-events: none; }
+#paint-canvas { z-index: 2; pointer-events: none; }
+/* fx-canvas is the topmost layer and receives all drawing input (engine binds
+   its pointer listeners here). It MUST stay interactive. */
+#fx-canvas    { z-index: 3; pointer-events: auto; }
+
+/* ============================================================
+   SAVE MODAL
+   ============================================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(58, 46, 57, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: modalFade 0.25s ease;
+}
+.modal.hidden { display: none; }
+@keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-card {
+  background: var(--cream);
+  border: 6px solid var(--ink);
+  border-radius: 26px;
+  padding: 20px;
+  max-width: min(92vw, 620px);
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 8px 10px 0 rgba(58, 46, 57, 0.25);
+  animation: modalPop 0.35s var(--bounce);
+  overflow: auto;
+  scrollbar-width: none;
+}
+.modal-card::-webkit-scrollbar { display: none; }
+@keyframes modalPop {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.modal-title {
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--ink);
+  text-align: center;
+}
+#save-image {
+  max-width: 100%;
+  max-height: 56dvh;
+  border-radius: 16px;
+  border: 4px solid var(--ink);
+  background: #fff;
+  object-fit: contain;
+}
+.modal-buttons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#btn-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--touch);
+  padding: 0 22px;
+  border-radius: 16px;
+  background: var(--mint);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #4a9c56;
+  transition: transform .16s var(--bounce), box-shadow .16s var(--bounce);
+  touch-action: manipulation;
+}
+#btn-download:active { transform: translateY(4px); box-shadow: 0 1px 0 #4a9c56; }
+#btn-close-modal {
+  width: var(--touch);
+  height: var(--touch);
+  min-width: var(--touch);
+  border: none;
+  border-radius: 16px;
+  background: #FFFFFF;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(58, 46, 57, 0.2);
+  transition: transform .16s var(--bounce), box-shadow .16s var(--bounce);
+  touch-action: manipulation;
+  font-family: var(--font);
+}
+#btn-close-modal:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(58,46,57,0.2); }
+.modal-hint {
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ============================================================
+   CELEBRATE LAYER (confetti + banner)
+   ============================================================ */
+#celebrate-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  top: -30px;
+  width: 14px;
+  height: 22px;
+  border-radius: 3px;
+  will-change: transform, opacity;
+  animation-name: confettiFall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(105dvh) rotate(720deg); opacity: 0.9; }
+}
+
+.celebrate-banner {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(34px, 8vw, 74px);
+  color: var(--ink);
+  background: var(--cream);
+  border: 6px solid var(--ink);
+  border-radius: 28px;
+  padding: 18px 40px;
+  box-shadow: 8px 10px 0 rgba(58, 46, 57, 0.25);
+  white-space: nowrap;
+  animation: bannerPop 2.2s var(--bounce) forwards;
+}
+@keyframes bannerPop {
+  0%   { transform: translate(-50%, -50%) scale(0) rotate(-8deg); opacity: 0; }
+  18%  { transform: translate(-50%, -50%) scale(1.15) rotate(3deg); opacity: 1; }
+  30%  { transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+  80%  { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.4) rotate(6deg); opacity: 0; }
+}
+
+/* ============================================================
+   Shared keyframes
+   ============================================================ */
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  25%      { rotate: -6deg; }
+  75%      { rotate: 6deg; }
+}
+
+/* ============================================================
+   RESPONSIVE — <900px landscape or portrait → rail strips
+   ============================================================ */
+@media (max-width: 900px), (orientation: portrait) {
+  #topbar {
+    gap: 8px;
+    padding: 8px 10px;
+    min-height: 64px;
+    flex-wrap: nowrap;
+  }
+  #logo { font-size: clamp(16px, 4.5vw, 24px); }
+
+  .action-btn, #btn-close-modal { width: 50px; height: 50px; min-width: 50px; font-size: 22px; }
+  #btn-tada { height: 50px; min-height: 50px; padding: 0 14px; font-size: 16px; }
+  .bg-chip { width: 48px; height: 48px; min-width: 48px; font-size: 22px; }
+
+  #workspace {
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  /* Rails become horizontal scroll strips */
+  nav#left-rail, aside#right-rail {
+    width: 100%;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 34px), transparent 100%);
+  }
+  nav#left-rail  { order: 3; }   /* brushes/stamps below canvas */
+  #stage-wrap    { order: 2; }
+  aside#right-rail { order: 1; } /* colors/size/symmetry above canvas */
+
+  .tool-group {
+    flex-direction: row;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+  #color-palette { flex-wrap: nowrap; }
+
+  .rail-divider {
+    height: 60%;
+    width: 4px;
+    margin: 0 4px;
+    align-self: center;
+  }
+
+  .tool-btn { width: 74px; min-height: 56px; }
+  .tool-btn .tb-emoji { font-size: 24px; }
+  .tool-btn .tb-name { font-size: 10px; }
+
+  .color-swatch { width: 48px; height: 48px; min-width: 48px; }
+  .size-dot { width: 50px; height: 50px; min-width: 50px; }
+  .sym-chip { width: 66px; height: 50px; }
+
+  #symmetry-picker { flex-direction: row; width: auto; }
+  #size-picker { flex-direction: row; }
+}
+
+/* Very short landscape phones — keep everything reachable */
+@media (max-height: 480px) and (orientation: landscape) {
+  #topbar { min-height: 58px; }
+  #left-rail, #right-rail { width: 100px; }
+  .tool-btn { width: 84px; }
+}
